@@ -16,7 +16,7 @@ RESTART IDENTITY CASCADE;
 
 -- ============================================================
 -- USERS
--- password = 'demo1234' (bcrypt, saltRounds=10)
+-- password = 'demo1234' (bcrypt, saltRounds=10) — FOR DEMO ONLY. Never use this hash in production.
 -- ============================================================
 INSERT INTO users (id, name, email, password, role) VALUES
   (1, 'Demo User', 'demo@agro.com', '$2a$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy', 'user')

@@ -50,8 +50,8 @@ router.get('/', async (req, res, next) => {
     );
     const { income_30d, expenses_30d } = financialSummary.rows[0];
 
-    // 3. Mortality alerts: lots with mortality in last 7 days > 5% of lot quantity
-    const MORTALITY_ALERT_THRESHOLD = 0.05; // 5%
+    // 3. Mortality alerts: lots with mortality in last 7 days exceeding threshold
+    const MORTALITY_ALERT_THRESHOLD = parseFloat(process.env.MORTALITY_ALERT_THRESHOLD || '0.05');
     const mortalityAlerts = await pool.query(
       `SELECT
          l.id AS lot_id,

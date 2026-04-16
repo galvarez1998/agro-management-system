@@ -51,6 +51,7 @@ router.get('/', async (req, res, next) => {
     const { income_30d, expenses_30d } = financialSummary.rows[0];
 
     // 3. Mortality alerts: lots with mortality in last 7 days > 5% of lot quantity
+    const MORTALITY_ALERT_THRESHOLD = 0.05; // 5%
     const mortalityAlerts = await pool.query(
       `SELECT
          l.id AS lot_id,
@@ -66,9 +67,9 @@ router.get('/', async (req, res, next) => {
        WHERE pu.farm_id = $1
          AND m.record_date >= CURRENT_DATE - INTERVAL '7 days'
        GROUP BY l.id, l.name, l.quantity, pu.name, pu.type
-       HAVING (SUM(m.quantity)::numeric / NULLIF(l.quantity, 0)) > 0.05
+       HAVING (SUM(m.quantity)::numeric / NULLIF(l.quantity, 0)) > $2
        ORDER BY mortality_rate DESC`,
-      [farm_id]
+      [farm_id, MORTALITY_ALERT_THRESHOLD]
     );
 
     // 4. Recent transactions (last 5)

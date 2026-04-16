@@ -218,15 +218,15 @@ INSERT INTO pasture_movements (lot_id, movement_date, from_pasture, to_pasture, 
 ON CONFLICT DO NOTHING;
 
 -- Reset sequences to avoid PK conflicts on future inserts
-SELECT setval('users_id_seq',              (SELECT MAX(id) FROM users));
-SELECT setval('farms_id_seq',              (SELECT MAX(id) FROM farms));
-SELECT setval('production_units_id_seq',   (SELECT MAX(id) FROM production_units));
-SELECT setval('lots_id_seq',               (SELECT MAX(id) FROM lots));
-SELECT setval('daily_records_id_seq',      (SELECT MAX(id) FROM daily_records));
-SELECT setval('feed_consumption_id_seq',   (SELECT MAX(id) FROM feed_consumption));
-SELECT setval('mortality_id_seq',          (SELECT MAX(id) FROM mortality));
-SELECT setval('harvests_id_seq',           (SELECT MAX(id) FROM harvests));
-SELECT setval('financial_transactions_id_seq', (SELECT MAX(id) FROM financial_transactions));
-SELECT setval('animal_events_id_seq',      (SELECT MAX(id) FROM animal_events));
-SELECT setval('beehives_id_seq',           (SELECT MAX(id) FROM beehives));
-SELECT setval('pasture_movements_id_seq',  (SELECT MAX(id) FROM pasture_movements));
+SELECT setval('users_id_seq',              COALESCE((SELECT MAX(id) FROM users), 1));
+SELECT setval('farms_id_seq',              COALESCE((SELECT MAX(id) FROM farms), 1));
+SELECT setval('production_units_id_seq',   COALESCE((SELECT MAX(id) FROM production_units), 1));
+SELECT setval('lots_id_seq',               COALESCE((SELECT MAX(id) FROM lots), 1));
+SELECT setval('daily_records_id_seq',      COALESCE((SELECT MAX(id) FROM daily_records), 1));
+SELECT setval('feed_consumption_id_seq',   COALESCE((SELECT MAX(id) FROM feed_consumption), 1));
+SELECT setval('mortality_id_seq',          COALESCE((SELECT MAX(id) FROM mortality), 1));
+SELECT setval('harvests_id_seq',           COALESCE((SELECT MAX(id) FROM harvests), 1));
+SELECT setval('financial_transactions_id_seq', COALESCE((SELECT MAX(id) FROM financial_transactions), 1));
+SELECT setval('animal_events_id_seq',      COALESCE((SELECT MAX(id) FROM animal_events), 1));
+SELECT setval('beehives_id_seq',           COALESCE((SELECT MAX(id) FROM beehives), 1));
+SELECT setval('pasture_movements_id_seq',  COALESCE((SELECT MAX(id) FROM pasture_movements), 1));

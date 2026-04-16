@@ -26,7 +26,7 @@ router.post(
   ],
   async (req, res, next) => {
     const errors = validationResult(req);
-    if (!errors.isEmpty()) return res.status(400).json({ error: errors.array()[0].msg, errors: errors.array() });
+    if (!errors.isEmpty()) return res.status(400).json({ error: errors.array()[0].msg });
 
     const { farm_id, transaction_date, type, category, amount, description, production_unit_id } = req.body;
     try {
